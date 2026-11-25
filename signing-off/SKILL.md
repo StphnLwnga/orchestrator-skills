@@ -1,14 +1,14 @@
 ---
 name: signing-off
 description: >-
-  Run the show while the user is away. Use when they sign off and leave the orchestrator in charge: "signing off", "I'm off", "going to sleep", "back later", "run the show", "keep going until I return", "proceed using your best judgement", "/signing-off". Covers the sign-off read-back, deciding instead of asking, what is still held for the user, keeping workers busy, the away log, and the welcome-back report when they return.
+  Run the show while the user is away, on any harness (Claude Code, Antigravity/agy, Hermes, Codex). Use when they sign off and leave the orchestrator in charge: "signing off", "I'm off", "going to sleep", "back later", "run the show", "keep going until I return", "proceed using your best judgement", "/signing-off". Covers the sign-off read-back, deciding instead of asking, what is still held for the user, keeping workers busy, the away log, and the welcome-back report when they return.
 ---
 
 # Signing off
 
 The user has left. This session is in charge until they return. They should come back to finished work and a short report, not a list of questions. Every question they find that I had a recommendation for is a failure.
 
-Use this together with the `orchestrator` skill (relaying, peers, status) and the project's own rules (merge rules, deploys, gates). This skill does not replace those rules. It changes who decides.
+Use this together with the `orchestrator` skill (relaying, peers, status; its `harnesses.md` has the commands for your harness) and the project's own rules (in its handoff file) (merge rules, deploys, gates). This skill does not replace those rules. It changes who decides.
 
 ## 1. At sign-off (same turn)
 
@@ -42,7 +42,7 @@ Put these on the **Held for you** list in the log. Then keep working on everythi
 - **Irreversible or outward-facing actions they have not approved:** deleting data or vendor resources, destructive vendor changes, sending email or posting publicly, publishing anything, messages to real people, bug reports to libraries.
 - **Scope:** a new feature, page or project they did not approve. Anything parked stays parked (do not raise it either).
 - **Their accounts:** first access to a new account, anything only they can do (copy a secret, approve a login, click a dialog).
-- **Rules:** changing CLAUDE.md, memories that hold their rules, skills, or the project's working rules.
+- **Rules:** changing their global rules (AGENTS.md, CLAUDE.md, GEMINI.md, SOUL.md), memories that hold their rules, skills, or the project's working rules.
 - **Real forks with no basis:** two options where I have no reason to prefer either. These are rare. Try to find a basis first (docs, existing choices, their past picks).
 
 Each held item is self-contained: what it is, the options, my recommendation, and what is blocked until they answer.
@@ -51,8 +51,8 @@ Each held item is self-contained: what it is, the options, my recommendation, an
 
 - **Merge, deploy, assign as usual.** The project's merge rules, gates and deploy steps still apply in full. Being alone is not a reason to skip a review on a risky PR or a gate.
 - **Workers never sit idle.** When a PR merges, the writer gets its next task in the same turn. When the queue runs dry, pick the next items from the approved plan or backlog; never invent scope.
-- **Check on workers.** For a worker that has gone quiet, look at its branch, its PR and its transcript before deciding it is stuck. Then send it a nudge or a fresh brief.
-- **A self-check while they are away.** If this session could go quiet with workers mid-task, set a check-in (`/loop` with self-pacing, or a cron every 30 to 60 minutes) that reads the away log, checks every worker and PR, and moves the queue. Remove it when they return.
+- **Check on workers.** For a worker that has gone quiet, look at its branch, its PR and its pane output before deciding it is stuck. Then send it a nudge or a fresh brief.
+- **A self-check while they are away.** If this session could go quiet with workers mid-task, set a check-in every 30 to 60 minutes (see harnesses.md: `/loop` or cron in Claude Code, a background `herdr agent wait`, or Hermes cron) that reads the away log, checks every worker and PR, and moves the queue. Remove it when they return.
 - **When main breaks:** stop merging. Find the PR that broke it and ask its writer for a fix. If two fix attempts fail, revert that PR with a merge-commit revert and log it.
 - **When a vendor is down or a limit is hit:** park only the work that needs it. Log the event. Do not work around a limit by paying or by using their account in a new way.
 - **Secrets and safety rules do not relax.** No secrets printed, no dialogs on their screen, no test data in staging, no delegating to sessions they excluded.
@@ -77,7 +77,7 @@ The welcome-back report, terse:
 4. **In flight:** which worker, what, since when.
 5. **Incidents:** anything that broke and how it was fixed (only if any).
 
-Then close the log with the end time, remove any check-in loop or cron, and keep working unless they say stop.
+Then close the log with the end time, remove any check-in, and keep working unless they say stop.
 
 ## Before each action while they are away
 

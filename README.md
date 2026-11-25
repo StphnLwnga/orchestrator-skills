@@ -1,6 +1,6 @@
 # orchestrator-skills
 
-Claude Code skills for running one orchestrator session that hands work to worker sessions, relays their reports, and keeps the user's decisions in one place.
+Agent skills for running one orchestrator session that hands work to worker sessions, relays their reports, and keeps the user's decisions in one place.
 
 | Skill | What it does |
 |---|---|
@@ -20,6 +20,21 @@ cp -R orchestrator-skills/{orchestrator,handoff,signing-off,new-project} ~/.clau
 ```
 
 Start a new Claude Code session. The skills load by name, for example `/handoff shop`.
+
+### Other harnesses
+
+`orchestrator`, `handoff` and `signing-off` work on any harness: the orchestrator and the workers can each be Claude Code, Antigravity (agy), Hermes or Codex, talking through herdr or Orca. `orchestrator/harnesses.md` maps each action (list peers, send, read, wait) to the commands of each one.
+
+Keep one copy of the skills and link it where each harness looks:
+
+```bash
+mkdir -p ~/.agents/skills ~/.agents/handoffs
+for s in orchestrator handoff signing-off; do ln -s ~/.claude/skills/$s ~/.agents/skills/$s; done
+```
+
+- **agy** reads `~/.agents/skills` as is.
+- **Hermes**: add `~/.agents/skills` under `skills.external_dirs` in `~/.hermes/config.yaml`, then check with `hermes skills list`.
+- Handoff files go in `~/.agents/handoffs/`, so every harness finds them.
 
 ## Adapt
 

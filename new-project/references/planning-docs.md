@@ -15,7 +15,7 @@ Overview. Product goal. Who it is for. What competitors teach us. Features (tabl
 
 ### 02 TRD (technical requirements)
 Overview. Technical goals. Stack (table: Area, Tool, Purpose). Route chosen: adopt, assemble or build, with reasons. Architecture. Client state: a table of each kind of state (server data, UI state, URL state, session), who owns it (server cache, global store, URL, component), what survives a page change, and why. Name the libraries (for example a server-data cache and a small global store). Hosting and environments. Versions pinned. Testing and the local gate. Security. Open questions.
-Rules: use existing templates and services before building. Permissive licences only unless he approves one. Pin dependency versions exactly, and check the week's security advisories before pinning.
+Rules: use existing templates and services before building. Permissive licences only unless the user approves one. Pin dependency versions exactly, and check the week's security advisories before pinning.
 
 ### 03 App flow
 Overview. Ground rules for every flow. Each screen or page, with its states (empty, loading, error). Staff or admin workflows. Actions no single role may do alone. User journeys. Gaps against the schema, resolved.
