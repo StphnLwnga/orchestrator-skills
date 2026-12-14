@@ -1,6 +1,6 @@
 ---
 name: shared-machine
-description: Rules for many agent sessions sharing one machine: one worktree per worker, no git stash, the heavy-job lock, databases and test ports, killing only your own processes by port, logging gates so a failure never pushes. Use before running a gate, a database, a browser suite or a dev server, before squashing or stashing, before killing a process, or when a gate or push fails oddly on a shared machine.
+description: "Rules for many agent sessions sharing one machine: one worktree per worker, no git stash, the heavy-job lock, databases and test ports, killing only your own processes by port, logging gates so a failure never pushes. Use before running a gate, a database, a browser suite or a dev server, before squashing or stashing, before killing a process, or when a gate or push fails oddly on a shared machine."
 ---
 
 # Shared machine

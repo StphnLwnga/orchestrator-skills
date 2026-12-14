@@ -1,6 +1,6 @@
 ---
 name: reviews-and-gates
-description: Which reviews and test gates a PR gets, and when: merge on the writer's gate, one read-only review for risky PRs, fast gate vs full suite, when the orchestrator reruns, PR size, security passes. Use when handing out, reviewing, gating or merging a PR in any orchestrated project, when deciding if a PR is risky, or when a worker asks which tests to run.
+description: "Which reviews and test gates a PR gets, and when: merge on the writer's gate, one read-only review for risky PRs, fast gate vs full suite, when the orchestrator reruns, PR size, security passes. Use when handing out, reviewing, gating or merging a PR in any orchestrated project, when deciding if a PR is risky, or when a worker asks which tests to run."
 ---
 
 # Reviews and gates
