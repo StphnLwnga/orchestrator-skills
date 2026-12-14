@@ -23,7 +23,7 @@
 | Single-spec command (under lock) | |
 | Browser for tests | Chromium |
 | PR template path | |
-| PR lint command | templates/pr-lint.sh <file> |
+| PR lint command | pr-style skill: scripts/pr-lint.sh <file> |
 | Screenshot branch pattern | shots/pr-<n> |
 | Vendors (chosen, for staging only) | |
 | Staging host | |
