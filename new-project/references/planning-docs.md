@@ -22,13 +22,14 @@ Overview. Ground rules for every flow. Each screen or page, with its states (emp
 
 ### 04 Design brief
 Overview. Direction. Brand identity. Palette with hex values, light and dark. Type (check the font rules in `templates/values.md`). Screens and components. Reference boards. Show the user real reference screenshots and get their pick before any UI is built.
+UI mock gate (any project with a UI): after `04 Design brief` passes cross-review, delegate a self-contained interactive light and dark HTML mock of the primary screen and core states (no external CDNs, exact palette and font rules), plus rendered light and dark PNGs. Scan the PNGs once and cut words a visual already says, then show the user on an Artifact page. No UI PR starts until they approve the mock.
 
 ### 05 Backend schema
 Overview. Data model. Status state machines. Access control as a grid (role by entity, with "own data only"). Data storage. Retention and deletion. Open questions.
 Rule: the access grid also exists as a test fixture in the repo. Change the fixture first, then the document.
 
 ### 06 Implementation plan
-Overview. Goals. How every PR is built (cite `references/pr-conventions.md`). Phases table (Phase, What gets built, Key deliverables). Sequence table of PRs (branch, size, gate checks, dependencies, parallel marker, suggested worker). What the user does or buys before each phase. Launch gate. Risks and what handles them. Milestones.
+Overview. Goals. How every PR is built (cite the `pr-style` skill). Phases table (Phase, What gets built, Key deliverables). Sequence table of PRs (branch, size, gate checks, dependencies, parallel marker, suggested worker). What the user does or buys before each phase. Launch gate. Risks and what handles them. Milestones.
 
 ## Document 07 for a large rework
 Any change to how pages connect (multi-page to single-page, panels over lists, intercepting routes) reopens the client state table in 02 before slicing: what state there is, who owns it, what survives a page change. The spec lists one end-to-end test that crosses pages and comes back.
@@ -41,7 +42,7 @@ Draw system diagrams as hand-made SVG, one light file and one dark file, in the 
 ## Linear
 After the user approves the documents:
 1. You create the skeleton: project, milestones (one per phase plus Launch gate), labels (one per area, plus "User step", Feature, Improvement).
-2. Workers move each document into Linear and write the issues. The orchestrator does no content work once it is delegated.
+2. Workers move each document into Linear and write the issues. The orchestrator does no content work once it is delegated. Before the upload, search all documents for machine-local paths (`/Users/`, `/Volumes/`, `file://`) and personal names, and replace them with repo-relative paths and role names. Upload diagram and mock PNGs to Linear's file storage and embed them inline, instead of relative links to local files.
 3. After the move the documents live only in Linear. The repo holds no docs folder. Fixtures in the repo stay the source for anything tests read.
 4. One issue per PR. Every issue is assigned to the user. Built means Done with the PR attached. To build means Todo.
 5. Steps only the user can do go in Backlog. An input they may give but the build can go on without is a High-priority step, not a blocker.

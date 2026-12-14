@@ -7,8 +7,10 @@ Agent skills for running one orchestrator session that hands work to worker sess
 | `orchestrator` | Relay worker reports in full, keep one numbered decision list, set rules for all workers, write the round brief. |
 | `handoff` | Move an orchestrator's work to a fresh session with `/handoff [<name>]`, or pick it up in one. Keeps a handoff file current. |
 | `signing-off` | Run the show while the user is away: decide instead of asking, hold only money, irreversible and scope calls, keep an away log, report on return. |
-| `new-project` | Take an idea or a video to a running build: intake, six planning documents, approvals, tracker setup, sliced build, one staging pass, launch. |
+| `new-project` | Take an idea or a video to a running build: intake with grilling rounds (uses Matt Pocock's `grilling` skill), six planning documents, approvals, tracker setup, sliced build, one staging pass, launch. |
 | `pr-style` | One style for every PR: plain-sentence titles, a four-heading body in Simplified Technical English checked by a lint script, lean screenshots, stacked PRs, one PR on CI at a time, and the merge checklist. |
+| `reviews-and-gates` | Which review and which test gate each PR gets: merge on the writer's gate, one read-only review for risky PRs that restates the goal and proves each finding, fast gate vs full suite, when to rerun. |
+| `shared-machine` | Rules for many agent sessions on one machine: one worktree each, no git stash, a lock for heavy jobs, own ports, gate logs that never push a failure. |
 
 The examples use one made-up online shop with two workers, `w1` and `w2`.
 
@@ -17,7 +19,7 @@ The examples use one made-up online shop with two workers, `w1` and `w2`.
 ```bash
 git clone https://github.com/StphnLwnga/orchestrator-skills.git
 mkdir -p ~/.claude/skills
-cp -R orchestrator-skills/{orchestrator,handoff,signing-off,new-project,pr-style} ~/.claude/skills/
+cp -R orchestrator-skills/{orchestrator,handoff,signing-off,new-project,pr-style,reviews-and-gates,shared-machine} ~/.claude/skills/
 ```
 
 Start a new Claude Code session. The skills load by name, for example `/handoff shop`.
