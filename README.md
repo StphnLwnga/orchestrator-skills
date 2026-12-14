@@ -11,6 +11,7 @@ Agent skills for running one orchestrator session that hands work to worker sess
 | `pr-style` | One style for every PR: plain-sentence titles, a four-heading body in Simplified Technical English checked by a lint script, lean screenshots, stacked PRs, one PR on CI at a time, and the merge checklist. |
 | `reviews-and-gates` | Which review and which test gate each PR gets: merge on the writer's gate, one read-only review for risky PRs that restates the goal and proves each finding, fast gate vs full suite, when to rerun. |
 | `shared-machine` | Rules for many agent sessions on one machine: one worktree each, no git stash, a lock for heavy jobs, own ports, gate logs that never push a failure. |
+| `worktree-cleanup` | Remove worktrees whose work is in main: a read-only survey sorts each one (safe, archive notes, held, not merged), keeps standing checkouts and live sessions, and writes a removal script to review. |
 
 The examples use one made-up online shop with two workers, `w1` and `w2`.
 
@@ -19,7 +20,7 @@ The examples use one made-up online shop with two workers, `w1` and `w2`.
 ```bash
 git clone https://github.com/StphnLwnga/orchestrator-skills.git
 mkdir -p ~/.claude/skills
-cp -R orchestrator-skills/{orchestrator,handoff,signing-off,new-project,pr-style,reviews-and-gates,shared-machine} ~/.claude/skills/
+cp -R orchestrator-skills/{orchestrator,handoff,signing-off,new-project,pr-style,reviews-and-gates,shared-machine,worktree-cleanup} ~/.claude/skills/
 ```
 
 Start a new Claude Code session. The skills load by name, for example `/handoff shop`.
