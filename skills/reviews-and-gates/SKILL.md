@@ -20,7 +20,7 @@ Risky means: sign-in, money, deleting data, privacy, schema migrations, roles an
 - ONE review, by a worker who did not write the PR.
 - Read-only. The reviewer reads the diff, runs mutation checks on the new rules in a throwaway copy, and reports to the orchestrator. It never edits the writer's branch and never reruns the gate.
 - First, the reviewer restates in one or two lines what the change is meant to do, from the issue, the commits and the PR body. A review that misreads the goal can pass a wrong change.
-- A finding counts only when a command or test shows it. The report lists each finding with its proof, then a "Dropped" line: how many suspicions were checked and dropped, and why. When a change is safe only because of one fact, prove that fact by running real code.
+- A finding counts only when a command or test shows it. The report lists each finding with its proof, then a "Dropped" line: how many suspicions were checked and dropped, and why. When a change is safe only because of one fact, use the `blast-radius` skill to prove that fact by running real code.
 - The orchestrator sends the fixes to the writer.
 - A fix check reads only the fix commits.
 - UI, tests-only, docs and tooling PRs get no review. Before merging a UI PR, the orchestrator checks its shots for wordiness: a state shown as a word, a repeated line, or long helper text.

@@ -12,6 +12,8 @@ Agent skills for running one orchestrator session that hands work to worker sess
 | `reviews-and-gates` | Which review and which test gate each PR gets: merge on the writer's gate, one read-only review for risky PRs that restates the goal and proves each finding, fast gate vs full suite, when to rerun. |
 | `shared-machine` | Rules for many agent sessions on one machine: one worktree each, no git stash, a lock for heavy jobs, own ports, gate logs that never push a failure. |
 | `worktree-cleanup` | Remove worktrees whose work is in main: a read-only survey sorts each one (safe, archive notes, held, not merged), keeps standing checkouts and live sessions, and writes a removal script to review. |
+| `blast-radius` | Find what a change could break beyond its diff, and prove the one fact it is safe because of by running real code. Adapted from pstack (MIT). |
+| `breakage-scan` | Read-only audit of any project for the ways it breaks its own business, not only security, ranked by damage with a fix order. |
 
 The examples use one made-up online shop with two workers, `w1` and `w2`.
 
