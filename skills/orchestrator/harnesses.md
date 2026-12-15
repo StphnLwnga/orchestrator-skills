@@ -62,7 +62,7 @@ permission laundering, the same rule as in the orchestrator skill.
 
 | What | Path | Read by |
 |---|---|---|
-| Skills | `~/.agents/skills/<name>/SKILL.md` | agy (native), Hermes (`skills.external_dirs`), Claude (symlink in `~/.claude/skills`) |
+| Skills | each agent's own folder (`npx skills add` puts them there), or one shared copy in `~/.agents/skills/<name>/SKILL.md` | shared copy: agy reads it, Hermes via `skills.external_dirs`, Claude via a symlink in `~/.claude/skills` |
 | Global rules | `~/.agents/AGENTS.md` | Claude (`@` import in `~/.claude/CLAUDE.md`), agy (`~/.gemini/GEMINI.md` link), Hermes (one pointer line in `~/.hermes/SOUL.md`) |
 | Handoff files | `~/.agents/handoffs/<project>.md` | every orchestrator |
 | Project rules | the project's notes folder, named in its handoff file | every orchestrator and worker |

@@ -1,0 +1,12 @@
+{
+  "name": "orchestrator-skills",
+  "description": "Skills for running one orchestrator session over worker agent sessions",
+  "owner": { "name": "StphnLwnga" },
+  "plugins": [
+    {
+      "name": "orchestrator-skills",
+      "source": "./",
+      "description": "Orchestrator, handoff, signing-off, new-project, pr-style, reviews-and-gates, shared-machine and worktree-cleanup skills"
+    }
+  ]
+}

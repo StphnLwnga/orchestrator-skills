@@ -11,7 +11,9 @@ file is always current, so a switch works at any moment, even after a
 crash, and the next orchestrator can be any harness.
 
 Handoff files: `~/.agents/handoffs/<name>.md` (for example `shop.md`,
-`blog.md`). Commands for your harness: `../orchestrator/harnesses.md`.
+`blog.md`). Before the first write, create the folder if it is missing:
+`mkdir -p ~/.agents/handoffs`. Commands for your harness:
+`../orchestrator/harnesses.md` (comes with the `orchestrator` skill).
 
 ## Which direction
 

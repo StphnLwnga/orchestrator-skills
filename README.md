@@ -17,32 +17,29 @@ The examples use one made-up online shop with two workers, `w1` and `w2`.
 
 ## Install
 
+Any agent (Claude Code, Antigravity, Hermes, Codex and others), with the [skills CLI](https://github.com/vercel-labs/skills):
+
 ```bash
-git clone https://github.com/StphnLwnga/orchestrator-skills.git
-mkdir -p ~/.claude/skills
-cp -R orchestrator-skills/{orchestrator,handoff,signing-off,new-project,pr-style,reviews-and-gates,shared-machine,worktree-cleanup} ~/.claude/skills/
+npx skills add StphnLwnga/orchestrator-skills            # pick skills and agents
+npx skills add StphnLwnga/orchestrator-skills --skill handoff -g   # one skill, all projects
 ```
 
-Start a new Claude Code session. The skills load by name, for example `/handoff shop`.
+Claude Code plugin:
+
+```
+/plugin marketplace add StphnLwnga/orchestrator-skills
+/plugin install orchestrator-skills@orchestrator-skills
+```
+
+As a plugin, the skills run with the plugin name in front, for example `/orchestrator-skills:handoff shop`.
 
 ### Other harnesses
 
-`orchestrator`, `handoff` and `signing-off` work on any harness: the orchestrator and the workers can each be Claude Code, Antigravity (agy), Hermes or Codex, talking through herdr or Orca. `orchestrator/harnesses.md` maps each action (list peers, send, read, wait) to the commands of each one.
-
-Keep one copy of the skills and link it where each harness looks:
-
-```bash
-mkdir -p ~/.agents/skills ~/.agents/handoffs
-for s in orchestrator handoff signing-off pr-style; do ln -s ~/.claude/skills/$s ~/.agents/skills/$s; done
-```
-
-- **agy** reads `~/.agents/skills` as is.
-- **Hermes**: add `~/.agents/skills` under `skills.external_dirs` in `~/.hermes/config.yaml`, then check with `hermes skills list`.
-- Handoff files go in `~/.agents/handoffs/`, so every harness finds them.
+`orchestrator`, `handoff` and `signing-off` work on any harness: the orchestrator and the workers can each be Claude Code, Antigravity (agy), Hermes or Codex, talking through herdr or Orca. `skills/orchestrator/harnesses.md` maps each action (list peers, send, read, wait) to the commands of each one. Handoff files go in `~/.agents/handoffs/`, so every harness finds them; the handoff skill makes the folder.
 
 ## Adapt
 
-- Fill `new-project/templates/values.md` per project: repo, workers, ports, gate commands, font rules.
+- Fill `skills/new-project/templates/values.md` per project: repo, workers, ports, gate commands, font rules.
 - The rules assume a shared machine with several sessions, a Linear-style tracker and GitHub. Change what does not fit.
 
 ## Licence

@@ -1,0 +1,11 @@
+{
+  "name": "orchestrator-skills",
+  "version": "1.0.0",
+  "description": "Skills for running one orchestrator session over worker agent sessions",
+  "license": "MIT",
+  "repository": "https://github.com/StphnLwnga/orchestrator-skills",
+  "author": {
+    "name": "StphnLwnga",
+    "url": "https://github.com/StphnLwnga"
+  }
+}
