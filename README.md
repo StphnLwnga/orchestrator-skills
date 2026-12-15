@@ -33,6 +33,12 @@ Claude Code plugin:
 /plugin install orchestrator-skills@orchestrator-skills
 ```
 
+On Claude Code 2.1.275 or later, one line does both:
+
+```
+/plugin install orchestrator-skills --marketplace StphnLwnga/orchestrator-skills
+```
+
 As a plugin, the skills run with the plugin name in front, for example `/orchestrator-skills:handoff shop`.
 
 ### Other harnesses
